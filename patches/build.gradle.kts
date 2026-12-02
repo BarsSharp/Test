@@ -10,17 +10,17 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "app.c2filterprobe"
 
 patches {
     // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
+        name = "Connected2.me Filter UI Probe"
+        description = "Connected2.me 3.397 local filter UI test; no entitlement modification"
+        source = "https://github.com/BarsSharp/Test"
+        author = "C2 Filter UI Research"
         contact = "na"
-        website = "na"
+        website = "https://github.com/BarsSharp/Test"
         license = "GPLv3"
     }
 }
