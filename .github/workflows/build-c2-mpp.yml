@@ -8,6 +8,7 @@ on:
       - "patches/src/main/kotlin/app/template/patches/example/**"
       - "patches/build.gradle.kts"
       - "gradle/libs.versions.toml"
+      - "gradle.properties"
       - ".github/workflows/build-c2-mpp.yml"
   workflow_dispatch:
 
