@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0** (`main`) · **2 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,16 +10,6 @@
 
 | Patch | Details |
 |---|---|
-| **Connected2.me — Filter UI probe** | Tests the existing filter apply UI. Does not grant Plus or alter server-side authentication. |
-
----
-
-## XYZ app (com.example.app)
-
-**Supported versions:** `2.0.0` `1.0.2`
-
-| Patch | Details |
-|---|---|
-| **Example Patch** | Example patch to start with. |
+| **Connected2.me — Filter UI + HTTP probe v2** | Tests the local filter UI and shows shuffle endpoint / HTTP status. No server entitlement spoofing. |
 
 ---

@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "patches": [
     {
-      "name": "Connected2.me — Filter UI probe",
-      "description": "Tests the existing filter apply UI. Does not grant Plus or alter server-side authentication.",
+      "name": "Connected2.me — Filter UI + HTTP probe v2",
+      "description": "Tests the local filter UI and shows shuffle endpoint / HTTP status. No server entitlement spoofing.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -19,40 +19,6 @@
           "targets": [
             {
               "version": "3.397",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Example Patch",
-      "description": "Example patch to start with.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.example.app",
-          "name": "XYZ app",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#FF0045",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.0.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "1.0.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

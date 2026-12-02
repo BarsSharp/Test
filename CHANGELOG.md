@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/BarsSharp/Test/compare/v1.0.0...v1.1.0) (2026-12-02)
+
+### ✨ New Features
+
+* show shuffle endpoint HTTP status and network failure during C2 filter test ([6cce2de](https://github.com/BarsSharp/Test/commit/6cce2dea909ece5e732f6b42d5d43cbe6451d403))
+
 ## 1.0.0 (2026-12-02)
 
 ### ✨ New Features
