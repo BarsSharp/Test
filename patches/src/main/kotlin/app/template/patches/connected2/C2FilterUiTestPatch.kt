@@ -1,5 +1,5 @@
 /*
- * Connected2.me v3.397 — filter request/response diagnostic.
+ * Connected2.me v3.397 — normal/filtered shuffle A/B diagnostics.
  * Intentionally does not modify account state, API calls, receipts, nor
  * server side membership checks. Never logs auth tokens or full URLs.
  */
@@ -39,8 +39,8 @@ private object ShuffleFailure : Fingerprint(
 
 @Suppress("unused")
 val c2FilterUiTestPatch = bytecodePatch(
-    name = "Connected2.me — Filter parameters + JSON diagnostic v3",
-    description = "Shows filter query values, HTTP code and returned JSON counts without changing server entitlement.",
+    name = "Connected2.me — Normal vs Filterli Shuffle v4",
+    description = "A/B compare normal and filtered Shuffle HTTP, status, parameters, user list and local profile field availability. No tokens or profiles.",
     default = false,
 ) {
     compatibleWith(
@@ -74,7 +74,7 @@ val c2FilterUiTestPatch = bytecodePatch(
 
         // callback onResponse has 2 locals v0,v1; p0=this, p1=Call, p2=Response.
         // On entry, only use v0/v1 and p1. Preserve p0,p2 for original method.
-        // Show a dialog for *filtered* requests only, so normal shuffle is quiet.
+        // Show a safe dialog for BOTH normal /b/shuffle and /b/shuffle_filter.
         val response = ShuffleResponse.method
         if (
             response.getInstruction<Instruction>(0).opcode != Opcode.INVOKE_VIRTUAL ||
@@ -89,15 +89,15 @@ val c2FilterUiTestPatch = bytecodePatch(
                 move-result-object p1
                 invoke-virtual {p1}, Lokhttp3/HttpUrl;->encodedPath()Ljava/lang/String;
                 move-result-object v0
-                const-string v1, "/b/shuffle_filter"
-                invoke-virtual {v0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-                move-result v0
-                if-eqz v0, :probe_end
+                const-string v1, "/b/shuffle"
+                invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+                move-result v1
+                if-eqz v1, :probe_end
 
-                new-instance v0, Ljava/lang/StringBuilder;
-                invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-                const-string v1, "GET /b/shuffle_filter"
-                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                new-instance v1, Ljava/lang/StringBuilder;
+                invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+                invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                move-result-object v0
                 const-string v1, "\nHTTP "
                 invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
                 invoke-virtual {p2}, Lretrofit2/Response;->code()I
@@ -161,9 +161,18 @@ val c2FilterUiTestPatch = bytecodePatch(
                 const-string v1, "\nJSON count: "
                 invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
                 const-string v1, "count"
+                invoke-virtual {p1, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+                move-result v1
+                if-eqz v1, :probe_missing_count
+                const-string v1, "count"
                 invoke-virtual {p1, v1}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
                 move-result v1
                 invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+                goto :probe_count_done
+                :probe_missing_count
+                const-string v1, "MISSING"
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                :probe_count_done
                 const-string v1, " | users: "
                 invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
                 const-string v1, "online_users"
@@ -173,6 +182,60 @@ val c2FilterUiTestPatch = bytecodePatch(
                 invoke-virtual {p1}, Lorg/json/JSONArray;->length()I
                 move-result v1
                 invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+                const/4 v1, 0x0
+                invoke-virtual {p1, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+                move-result-object p1
+                if-eqz p1, :probe_show
+                const-string v1, "\nFirst profile field presence (1=yes):"
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                const-string v1, "\nNick "
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                const-string v1, "nick"
+                invoke-virtual {p1, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+                move-result v1
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+                const-string v1, "  Bio "
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                const-string v1, "bio"
+                invoke-virtual {p1, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+                move-result v1
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+                const-string v1, "  Tags "
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                const-string v1, "tags"
+                invoke-virtual {p1, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+                move-result v1
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+                const-string v1, "  Idle "
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                const-string v1, "idle"
+                invoke-virtual {p1, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+                move-result v1
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+                const-string v1, "\nAge "
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                const-string v1, "age"
+                invoke-virtual {p1, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+                move-result v1
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+                const-string v1, "  Gender "
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                const-string v1, "gender"
+                invoke-virtual {p1, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+                move-result v1
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+                const-string v1, "  Country "
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                const-string v1, "country"
+                invoke-virtual {p1, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+                move-result v1
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+                const-string v1, "  City "
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+                const-string v1, "city"
+                invoke-virtual {p1, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+                move-result v1
+                invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
                 goto :probe_show
                 :probe_users_missing
                 const-string v1, "MISSING"
@@ -189,7 +252,7 @@ val c2FilterUiTestPatch = bytecodePatch(
                 invoke-virtual {v1}, Landroidx/fragment/app/Fragment;->L1()Landroidx/fragment/app/r;
                 move-result-object v1
                 invoke-direct {p1, v1}, Landroid/app/AlertDialog${'$'}Builder;-><init>(Landroid/content/Context;)V
-                const-string v1, "C2 Filter Diagnostic"
+                const-string v1, "C2 Shuffle A/B Diagnostic"
                 invoke-virtual {p1, v1}, Landroid/app/AlertDialog${'$'}Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog${'$'}Builder;
                 invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
                 move-result-object v1
