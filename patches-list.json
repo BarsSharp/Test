@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "patches": [
     {
-      "name": "Connected2.me — Filter UI + HTTP probe v2",
-      "description": "Tests the local filter UI and shows shuffle endpoint / HTTP status. No server entitlement spoofing.",
+      "name": "Connected2.me — Filter parameters + JSON diagnostic v3",
+      "description": "Shows filter query values, HTTP code and returned JSON counts without changing server entitlement.",
       "default": false,
       "category": null,
       "compatiblePackages": [

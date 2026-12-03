@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,6 @@
 
 | Patch | Details |
 |---|---|
-| **Connected2.me — Filter UI + HTTP probe v2** | Tests the local filter UI and shows shuffle endpoint / HTTP status. No server entitlement spoofing. |
+| **Connected2.me — Filter parameters + JSON diagnostic v3** | Shows filter query values, HTTP code and returned JSON counts without changing server entitlement. |
 
 ---
