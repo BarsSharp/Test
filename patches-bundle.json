@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T23:11:34",
-  "description": "## [1.1.0](https://github.com/BarsSharp/Test/compare/v1.0.0...v1.1.0) (2026-12-02)\n\n### ✨ New Features\n\n* show shuffle endpoint HTTP status and network failure during C2 filter test ([6cce2de](https://github.com/BarsSharp/Test/commit/6cce2dea909ece5e732f6b42d5d43cbe6451d403))",
-  "download_url": "https://github.com/BarsSharp/Test/releases/download/v1.1.0/patches-1.1.0.mpp",
+  "created_at": "2026-12-03T00:20:12",
+  "description": "## [1.2.0](https://github.com/BarsSharp/Test/compare/v1.1.0...v1.2.0) (2026-12-03)\n\n### ✨ New Features\n\n* show safe filter query and response JSON counts in diagnostic dialog ([adc468a](https://github.com/BarsSharp/Test/commit/adc468aecfb4d45f735d4f912b7039f57c7dede9))",
+  "download_url": "https://github.com/BarsSharp/Test/releases/download/v1.2.0/patches-1.2.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
