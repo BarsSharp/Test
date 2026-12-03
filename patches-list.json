@@ -1,10 +1,47 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "patches": [
     {
-      "name": "Connected2.me — Filter parameters + JSON diagnostic v3",
-      "description": "Shows filter query values, HTTP code and returned JSON counts without changing server entitlement.",
+      "name": "Connected2.me — Local nick/bio/tags keyword filter",
+      "description": "Optional: show only Shuffle profiles whose nickname, bio or tags contain the keyword. Does NOT filter by real age, gender or location.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.connected2.ozzy.c2m",
+          "name": "Connected2.me",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.397",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "keyword",
+          "title": "Yerel filtre anahtar kelimesi",
+          "description": "Kullanici adi, biyografi veya etiketinde aranacak kelime. Sadece normal Shuffle sonucunda calisir; Plus yas/cinsiyet filtresi degildir.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Connected2.me — Normal vs Filterli Shuffle v4",
+      "description": "A/B compare normal and filtered Shuffle HTTP, status, parameters, user list and local profile field availability. No tokens or profiles.",
       "default": false,
       "category": null,
       "compatiblePackages": [

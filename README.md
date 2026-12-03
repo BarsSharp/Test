@@ -19,11 +19,11 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.2.0](https://github.com/BarsSharp/Test/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.3.0](https://github.com/BarsSharp/Test/releases/tag/v1.3.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Connected2.me**](PATCHES.md#connected2me-comconnected2ozzyc2m) | 1 | `3.397` | [`com.connected2.ozzy.c2m`](https://play.google.com/store/apps/details?id=com.connected2.ozzy.c2m) |
+| 1 | [**Connected2.me**](PATCHES.md#connected2me-comconnected2ozzyc2m) | 2 | `3.397` | [`com.connected2.ozzy.c2m`](https://play.google.com/store/apps/details?id=com.connected2.ozzy.c2m) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally
