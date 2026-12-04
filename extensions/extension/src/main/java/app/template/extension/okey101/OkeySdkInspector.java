@@ -122,7 +122,7 @@ public final class OkeySdkInspector {
                     JSONObject j=new JSONObject(raw);
                     String mediator=j.optString("mediator","UNKNOWN");
                     // Whitelist a short, plain provider label, never an id or URL.
-                    mediator=mediator.replaceAll("[^A-Za-z_\-]","");
+                    mediator=mediator.replaceAll("[^A-Za-z_]","");
                     if(mediator.length()>35) mediator=mediator.substring(0,35);
                     log(a,"SDK_MEDIATOR "+(mediator.isEmpty()?"UNKNOWN":mediator));
                     log(a,"NETWORK_INFO_PRESENT "+(j.has("networks")?"TRUE":"FALSE"));
