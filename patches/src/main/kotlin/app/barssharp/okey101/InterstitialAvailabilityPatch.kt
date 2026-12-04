@@ -1,5 +1,7 @@
 package app.barssharp.okey101
 
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.returnEarly
@@ -19,7 +21,11 @@ val okey101InterstitialAvailabilityTrialPatch = bytecodePatch(
     description = "Experimental: mark Zynga DAP non-rewarded interstitial ads as unavailable. Does not change rewarded ads or reward claims.",
     default = false,
 ) {
-    compatibleWith("net.peakgames.Yuzbir" to setOf("17.8.0"))
+    compatibleWith(Compatibility(
+        name = "101 Okey Plus",
+        packageName = "net.peakgames.Yuzbir",
+        targets = listOf(AppTarget(version = "17.8.0")),
+    ))
 
     execute {
         val klass = mutableClassDefBy("Lcom/zynga/sdk/mobileads/DAPInterstitialAd;")
