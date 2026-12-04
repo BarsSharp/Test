@@ -120,12 +120,14 @@ public final class OkeySdkInspector {
                     log(a,"NETWORK_INFO_NULL");
                 } else {
                     JSONObject j=new JSONObject(raw);
-                    String mediator=j.optString("mediator","UNKNOWN");
+                    String mediator=j.optString("Mediator","UNKNOWN");
                     // Whitelist a short, plain provider label, never an id or URL.
                     mediator=mediator.replaceAll("[^A-Za-z_]","");
                     if(mediator.length()>35) mediator=mediator.substring(0,35);
                     log(a,"SDK_MEDIATOR "+(mediator.isEmpty()?"UNKNOWN":mediator));
-                    log(a,"NETWORK_INFO_PRESENT "+(j.has("networks")?"TRUE":"FALSE"));
+                    log(a,"NETWORK_INFO_PRESENT "+(j.has("Networks")?"TRUE":"FALSE"));
+                    String networkSummary=j.optString("Networks","");
+                    log(a,"NETWORK_INFO_NONEMPTY "+(networkSummary.isEmpty()?"FALSE":"TRUE"));
                 }
             }catch(Throwable t){log(a,"NETWORK_INFO_ERROR type="+cleanType(t));}
         }catch(Throwable t){
