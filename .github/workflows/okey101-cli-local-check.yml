@@ -1,0 +1,34 @@
+name: Obtain Morphe Desktop CLI for offline XAPK verification
+
+on:
+  push:
+    branches:
+      - experiment/okey101-il2cpp-native-v7
+    paths:
+      - .github/workflows/okey101-cli-local-check.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch public Morphe Desktop CLI release
+        run: |
+          set -euxo pipefail
+          mkdir -p out
+          curl --retry 3 --connect-timeout 20 -fLsS \
+            https://github.com/MorpheApp/morphe-desktop/releases/download/v2.6.3/morphe-desktop-2.6.3-all.jar \
+            -o out/morphe-desktop-2.6.3-all.jar
+          file out/morphe-desktop-2.6.3-all.jar
+          unzip -t out/morphe-desktop-2.6.3-all.jar | tail -n 2
+          sha256sum out/morphe-desktop-2.6.3-all.jar
+      - name: Upload the official CLI JAR as ephemeral artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphe-cli-v2-6-3-for-local-offline-test
+          path: out/morphe-desktop-2.6.3-all.jar
+          if-no-files-found: error
+          retention-days: 1
