@@ -28,7 +28,7 @@ jobs:
           cat dumper/Il2CppDumper/Il2CppDumper.csproj
       - name: Publish self-contained Linux x64 CLI
         run: |
-          dotnet publish dumper/Il2CppDumper/Il2CppDumper.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$GITHUB_WORKSPACE/out"
+          dotnet publish dumper/Il2CppDumper/Il2CppDumper.csproj -f net8.0 -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$GITHUB_WORKSPACE/out"
           ls -lah out/
           file out/*
           du -sh out/
