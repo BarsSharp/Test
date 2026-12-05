@@ -35,7 +35,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * placement names, campaign payloads, or server endpoints are collected.
  */
 public final class OkeySdkInspector {
-    private static final String STORE = "okey101_v5_inspector";
+    private static final String STORE = "okey101_v6_inspector";
     private static final String KEY = "events";
     private static final int MAX_SIZE = 12000;
     private static final AtomicBoolean installed = new AtomicBoolean(false);
@@ -44,16 +44,17 @@ public final class OkeySdkInspector {
     public static void onResume(Activity activity) {
         if (activity == null) return;
         log(activity, "ACTIVITY_RESUME");
+        OkeyOwnLogcat.start(activity.getApplicationContext());
         if (!installed.compareAndSet(false, true)) return;
         try {
             ViewGroup root = activity.findViewById(android.R.id.content);
             if (!(root instanceof FrameLayout)) {
                 log(activity, "UI_UNSUPPORTED_ROOT");
-                Toast.makeText(activity, "101 v5: UI root unsupported", Toast.LENGTH_SHORT).show();
+                Toast.makeText(activity, "101 v6: UI root unsupported", Toast.LENGTH_SHORT).show();
                 return;
             }
             Button button = new Button(activity);
-            button.setText("101\nTEST");
+            button.setText("101\nLOG");
             button.setTextSize(10);
             button.setAllCaps(false);
             button.setTextColor(Color.WHITE);
@@ -65,11 +66,11 @@ public final class OkeySdkInspector {
             lp.setMargins(0,dp(activity, 42),dp(activity, 6),0);
             button.setOnClickListener(v -> showMenu(activity));
             root.addView(button, lp);
-            log(activity, "V5_BUTTON_INSTALLED");
-            Toast.makeText(activity, "101 v5 tanilama hazir", Toast.LENGTH_SHORT).show();
+            log(activity, "V6_BUTTON_INSTALLED");
+            Toast.makeText(activity, "101 v6 reklam logu aktif", Toast.LENGTH_SHORT).show();
         } catch (Throwable t) {
             installed.set(false);
-            log(activity, "V5_UI_FAILURE type=" + cleanType(t));
+            log(activity, "V6_UI_FAILURE type=" + cleanType(t));
         }
     }
 
@@ -155,9 +156,9 @@ public final class OkeySdkInspector {
         try{
             ClipboardManager cb=(ClipboardManager)a.getSystemService(Context.CLIPBOARD_SERVICE);
             if(cb!=null) {
-                cb.setPrimaryClip(ClipData.newPlainText("101 Okey v5 tanilama",
-                    "101 Okey v5 SDK INSPECTOR (YALNIZCA DURUM/OLAY)\n"+data));
-                Toast.makeText(a,"101 v5 tanilama kopyalandi",Toast.LENGTH_LONG).show();
+                cb.setPrimaryClip(ClipData.newPlainText("101 Okey v6 tanilama",
+                    "101 Okey v6 SDK + ON-PROCESS ADS LOGGER (KIMLIKSIZ)\n"+data+"\n"+OkeyOwnLogcat.snapshot(a)));
+                Toast.makeText(a,"101 v6 tanilama kopyalandi",Toast.LENGTH_LONG).show();
             }
         }catch(RuntimeException t){log(a,"CLIPBOARD_ERROR type="+cleanType(t));}
     }
@@ -166,11 +167,11 @@ public final class OkeySdkInspector {
         if(a.isFinishing() || (Build.VERSION.SDK_INT>=17&&a.isDestroyed()))return;
         try {
             new AlertDialog.Builder(a)
-              .setTitle("101 Okey v5 — SDK Durumu")
+              .setTitle("101 Okey v6 — Reklam Hata Kaydi")
               .setMessage("Reklam/odul kodu degistirilmez.\n\n"
                  +"SDK DURUMU: baslatildi mi, hangi mediation sistemi?\n"
                  +"SDK DEBUGGER: reklam saglayicisinin kendi hata ayiklama ekrani (desteklenirse).\n"
-                 +"LOGU KOPYALA: sadece kimliksiz olay raporu.\n\n"
+                 +"LOGU KOPYALA: kendi surecinin reklam hata sinyalleri.\n\n"
                  +"Durumu kontrol et, reklam izle secenegini dene, sonra tekrar buradan logu kopyala.")
               .setPositiveButton("SDK DURUMU",(d,w)->{
                   collectStatus(a); showLog(a);
@@ -186,7 +187,7 @@ public final class OkeySdkInspector {
             String data=a.getApplicationContext().getSharedPreferences(STORE,Context.MODE_PRIVATE)
                   .getString(KEY,"");
             new AlertDialog.Builder(a)
-                .setTitle("101 v5 — durum sonucu")
+                .setTitle("101 v6 — durum sonucu")
                 .setMessage(data.length()>2800?data.substring(data.length()-2800):data)
                 .setPositiveButton("LOGU KOPYALA",(d,w)->clipboard(a))
                 .setNegativeButton("KAPAT",(d,w)->d.dismiss())
