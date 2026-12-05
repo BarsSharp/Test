@@ -1,0 +1,42 @@
+name: Build IL2CPP metadata v39 toolchain
+
+on:
+  push:
+    branches:
+      - experiment/il2cpp-v39-toolchain
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  il2cppdumper-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout experiment repository without persisted credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Fetch pinned public IL2CPP v39 dumper source
+        run: |
+          git clone --depth 1 --branch v6.7.48 https://github.com/XiaoNetwork-Astral/Il2CppDumper-Pro.git dumper
+          git -C dumper rev-parse HEAD
+          cat dumper/Il2CppDumper/Il2CppDumper.csproj
+      - name: Publish self-contained Linux x64 CLI
+        run: |
+          dotnet publish dumper/Il2CppDumper/Il2CppDumper.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$GITHUB_WORKSPACE/out"
+          ls -lah out/
+          file out/*
+          du -sh out/
+      - name: Upload compiled CLI (no game files)
+        uses: actions/upload-artifact@v4
+        with:
+          name: il2cppdumper-v39-linux-x64
+          path: out/
+          compression-level: 1
+          retention-days: 7
+          if-no-files-found: error
