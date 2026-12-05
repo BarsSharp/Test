@@ -12,6 +12,15 @@ pluginManagement {
                 password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN")
             }
         }
+        // Morphe settings plugin is published in its own GitHub Packages repository.
+        maven {
+            name = "MorpheGradlePluginPackages"
+            url = uri("https://maven.pkg.github.com/MorpheApp/morphe-patches-gradle-plugin")
+            credentials {
+                username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GITHUB_ACTOR")
+                password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN")
+            }
+        }
         maven { url = uri("https://jitpack.io") }
     }
 }
