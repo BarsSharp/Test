@@ -1,0 +1,33 @@
+name: Obtain offline ASP.NET Core 10 runtime needed by Redux CLI
+
+on:
+  push:
+    branches:
+      - experiment/okey101-20261207-reverse-tools
+    paths:
+      - .github/workflows/okey101-aspnet-runtime.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aspnet10:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch official ASP.NET Core 10 runtime without game inputs
+        run: |
+          set -euxo pipefail
+          mkdir -p out/dotnet
+          curl --retry 3 -fLsS https://dot.net/v1/dotnet-install.sh -o install-dotnet.sh
+          bash install-dotnet.sh --runtime aspnetcore --channel 10.0 --install-dir out/dotnet --no-path
+          tar --use-compress-program='gzip -1' -cf out/aspnet10-x64.tar.gz -C out/dotnet .
+          sha256sum out/aspnet10-x64.tar.gz
+      - name: Upload official ASP.NET 10 runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: okey101-offline-aspnet10
+          path: out/aspnet10-x64.tar.gz
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
