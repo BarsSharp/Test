@@ -43,12 +43,32 @@ jobs:
           unzip -t out/ghidra_official_public.zip | tail -n 2
           sha256sum out/ghidra_official_public.zip
           ls -lah out/
-      - name: Upload Ghidra public tool (no game inputs)
+      - name: Split Ghidra archive to stay below connector 512MiB limit
+        run: |
+          split -b 300M -d -a 1 out/ghidra_official_public.zip ghidra-part-
+          sha256sum ghidra-part-*
+          ls -lah ghidra-part-*
+      - name: Upload Ghidra part 0 (no game inputs)
         uses: actions/upload-artifact@v4
         with:
-          name: okey101-offline-ghidra
-          path: out/
+          name: okey101-ghidra-part0
+          path: ghidra-part-0
           compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload Ghidra part 1 (no game inputs)
+        uses: actions/upload-artifact@v4
+        with:
+          name: okey101-ghidra-part1
+          path: ghidra-part-1
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload Ghidra release checksum metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: okey101-ghidra-release-info
+          path: out/asset_info.json
           retention-days: 1
           if-no-files-found: error
 
