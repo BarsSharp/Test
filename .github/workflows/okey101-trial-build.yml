@@ -3,7 +3,7 @@ name: Okey101 Experimental MPP
 on:
   push:
     branches:
-      - experiment/okey101-il2cpp-native-v7
+      - experiment/okey101-runtime-trace-v9
   workflow_dispatch:
 
 permissions:
@@ -44,7 +44,7 @@ jobs:
       - name: Upload experimental MPP bundle
         uses: actions/upload-artifact@v4
         with:
-          name: okey101-native-v7-mpp
+          name: okey101-v9-live-trace-mpp
           path: patches/build/libs/*.mpp
           if-no-files-found: error
           retention-days: 7
