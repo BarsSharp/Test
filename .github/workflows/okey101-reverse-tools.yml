@@ -1,0 +1,93 @@
+name: Obtain offline Ghidra and IL2CPPInspectorRedux (no game inputs)
+
+on:
+  push:
+    branches:
+      - experiment/okey101-20261207-reverse-tools
+    paths:
+      - .github/workflows/okey101-reverse-tools.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ghidra:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch official NSA Ghidra PUBLIC release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          python3 - <<'PY'
+          import json, urllib.request, os
+          req=urllib.request.Request(
+              'https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest',
+              headers={'Accept':'application/vnd.github+json',
+                       'Authorization': 'Bearer '+os.environ['GH_TOKEN'],
+                       'User-Agent':'okey101-offline-ghidra-research'})
+          release=json.load(urllib.request.urlopen(req,timeout=60))
+          assets=[a for a in release['assets'] if a['name'].startswith('ghidra_') and '_PUBLIC_' in a['name'] and a['name'].endswith('.zip')]
+          print('Latest tag:',release['tag_name'])
+          print('PUBLIC assets:',[(a['name'],a['size']) for a in assets])
+          if len(assets)!=1: raise RuntimeError('Unexpected public assets')
+          a=assets[0]
+          with open('download.url','w') as f:f.write(a['browser_download_url'])
+          with open('ghidra_asset.json','w') as f:
+              json.dump({'tag':release['tag_name'],'asset':a['name'],'size':a['size'],'digest':a.get('digest')},f)
+          PY
+          curl --retry 3 --connect-timeout 30 -fLsS "$(cat download.url)" -o out/ghidra_official_public.zip
+          cp ghidra_asset.json out/asset_info.json
+          unzip -t out/ghidra_official_public.zip | tail -n 2
+          sha256sum out/ghidra_official_public.zip
+          ls -lah out/
+      - name: Upload Ghidra public tool (no game inputs)
+        uses: actions/upload-artifact@v4
+        with:
+          name: okey101-offline-ghidra
+          path: out/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  redux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch latest official LukeFZ IL2CPP Inspector Redux CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          python3 - <<'PY'
+          import json, urllib.request, os
+          req=urllib.request.Request('https://api.github.com/repos/LukeFZ/Il2CppInspectorRedux/releases/latest',
+              headers={'Accept':'application/vnd.github+json',
+                       'Authorization':'Bearer '+os.environ['GH_TOKEN'],
+                       'User-Agent':'okey101-offline-il2cpp'})
+          release=json.load(urllib.request.urlopen(req,timeout=60))
+          assets=[a for a in release['assets']
+                  if 'CLI' in a['name'] and 'linux-x64' in a['name'] and a['name'].endswith('.zip')]
+          print('Latest tag:',release['tag_name'])
+          print('Linux x64 CLI assets:',[(a['name'],a['size']) for a in assets])
+          if len(assets)!=1: raise RuntimeError('Unexpected Redux assets')
+          a=assets[0]
+          with open('download.url','w') as f:f.write(a['browser_download_url'])
+          with open('asset_info.json','w') as f:
+              json.dump({'tag':release['tag_name'],'asset':a['name'],'size':a['size'],'digest':a.get('digest')},f)
+          PY
+          curl --retry 3 --connect-timeout 30 -fLsS "$(cat download.url)" -o out/Il2CppInspectorRedux.CLI-linux-x64.zip
+          cp asset_info.json out/asset_info.json
+          unzip -t out/Il2CppInspectorRedux.CLI-linux-x64.zip | tail -n 2
+          sha256sum out/Il2CppInspectorRedux.CLI-linux-x64.zip
+          ls -lah out/
+      - name: Upload Redux public tool (no game inputs)
+        uses: actions/upload-artifact@v4
+        with:
+          name: okey101-offline-il2cpp-inspector-redux
+          path: out/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
