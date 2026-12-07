@@ -23,6 +23,19 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Include pinned official Frida Gadget 17.31.0 for read-only v9 trace
+        if: github.ref_name == 'experiment/okey101-runtime-trace-v9'
+        run: |
+          set -euxo pipefail
+          mkdir -p patches/src/main/resources/okey101
+          curl --retry 4 -fLsS 'https://github.com/frida/frida/releases/download/17.31.0/frida-gadget-17.31.0-android-arm64.so.xz' -o gadget.so.xz
+          printf '%s  %s\n' '5f582ac1aadbb2a79a4ab2c61b020344bef9ded7bd0faaa26b6a851b0273e5a2' 'gadget.so.xz' | sha256sum --check
+          xz -dc gadget.so.xz > patches/src/main/resources/okey101/frida-gadget.so
+          printf '%s\n' '{"interaction":{"type":"listen","address":"127.0.0.1","port":27042,"on_load":"resume"}}' > patches/src/main/resources/okey101/frida-gadget.config.so
+          readelf -h patches/src/main/resources/okey101/frida-gadget.so | grep -E 'Class:|Machine:'
+          sha256sum patches/src/main/resources/okey101/frida-gadget.so
+          du -h patches/src/main/resources/okey101/frida-gadget.so
+
       - name: Build Morphe patches
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
