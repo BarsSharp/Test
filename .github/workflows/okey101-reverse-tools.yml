@@ -69,7 +69,7 @@ jobs:
                        'User-Agent':'okey101-offline-il2cpp'})
           release=json.load(urllib.request.urlopen(req,timeout=60))
           assets=[a for a in release['assets']
-                  if 'CLI' in a['name'] and 'linux-x64' in a['name'] and a['name'].endswith('.zip')]
+                  if 'CLI' in a['name'] and 'linux-x64' in a['name'] and '.Legacy.' not in a['name'] and a['name'].endswith('.zip')]
           print('Latest tag:',release['tag_name'])
           print('Linux x64 CLI assets:',[(a['name'],a['size']) for a in assets])
           if len(assets)!=1: raise RuntimeError('Unexpected Redux assets')
