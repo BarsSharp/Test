@@ -3,7 +3,7 @@ name: Obtain Morphe Desktop CLI for offline XAPK verification
 on:
   push:
     branches:
-      - experiment/okey101-il2cpp-native-v7
+      - experiment/okey101-morphe-noop-control-v10
     paths:
       - .github/workflows/okey101-cli-local-check.yml
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
       - name: Upload the official CLI JAR as ephemeral artifact
         uses: actions/upload-artifact@v4
         with:
-          name: morphe-cli-v2-6-3-for-local-offline-test
+          name: morphe-cli-v2-6-3-for-v10-local-test
           path: out/morphe-desktop-2.6.3-all.jar
           if-no-files-found: error
           retention-days: 1
