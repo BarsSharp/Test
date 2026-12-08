@@ -3,7 +3,7 @@ name: Okey101 Experimental MPP
 on:
   push:
     branches:
-      - experiment/okey101-morphe-noop-control-v10
+      - experiment/okey101-forced-ad-only-v11
   workflow_dispatch:
 
 permissions:
@@ -31,7 +31,7 @@ jobs:
       - name: Upload experimental MPP bundle
         uses: actions/upload-artifact@v4
         with:
-          name: okey101-noop-control-v10-mpp
+          name: okey101-forced-only-v11-mpp
           path: patches/build/libs/*.mpp
           if-no-files-found: error
           retention-days: 7
